@@ -3,6 +3,7 @@ use std::env;
 pub struct Config {
     pub database_url: String,
     pub port: u16,
+    pub api_prefix: String,
 }
 
 impl Config {
@@ -13,6 +14,7 @@ impl Config {
                 .ok()
                 .and_then(|p| p.parse::<u16>().ok())
                 .unwrap_or(8080),
+            api_prefix: env::var("API_PREFIX").unwrap_or("/dev/api".to_string()),
         })
     }
 }
