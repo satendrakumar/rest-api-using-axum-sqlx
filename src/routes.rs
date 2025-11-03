@@ -8,6 +8,7 @@ use sqlx::PgPool;
 use tower_http::trace::TraceLayer;
 
 pub fn create_router(pool: PgPool) -> Router {
+
     let repo = UserRepository::new(pool);
 
     Router::new()
@@ -16,11 +17,9 @@ pub fn create_router(pool: PgPool) -> Router {
             "/users",
             get(user_handlers::list_users).post(user_handlers::create_user),
         )
-        .route(
-            "/users/:id",
-            get(user_handlers::get_user)
-                .put(user_handlers::update_user)
-                .delete(user_handlers::delete_user),
+        .route("/users/{id}", get(user_handlers::get_user)
+            .put(user_handlers::update_user)
+            .delete(user_handlers::delete_user)
         )
         .layer(TraceLayer::new_for_http())
         .with_state(repo)

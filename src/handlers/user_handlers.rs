@@ -1,6 +1,7 @@
 use crate::error::ApiError;
-use crate::models::{CreateUserRequest, UpdateUserRequest, UserResponse};
+use crate::models::{CreateUserRequest, UpdateUserRequest, User, UserResponse};
 use crate::repositories::UserRepository;
+
 use axum::{
     extract::{Path, State},
     http::StatusCode,
@@ -12,7 +13,7 @@ use validator::Validate;
 pub async fn list_users(
     State(repo): State<UserRepository>,
 ) -> Result<Json<Vec<UserResponse>>, ApiError> {
-    let users = repo.find_all().await?;
+    let users:Vec<User> = repo.find_all().await?;
     let response: Vec<UserResponse> = users.into_iter().map(UserResponse::from).collect();
     Ok(Json(response))
 }
@@ -22,10 +23,8 @@ pub async fn get_user(
     Path(id): Path<Uuid>,
 ) -> Result<Json<UserResponse>, ApiError> {
     let user = repo
-        .find_by_id(id)
-        .await?
+        .find_by_id(id).await?
         .ok_or(ApiError::NotFound)?;
-
     Ok(Json(UserResponse::from(user)))
 }
 

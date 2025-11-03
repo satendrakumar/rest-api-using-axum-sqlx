@@ -19,6 +19,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Load configuration
     dotenv::dotenv().ok();
+
     let config = Config::from_env()?;
 
     // Create database pool
