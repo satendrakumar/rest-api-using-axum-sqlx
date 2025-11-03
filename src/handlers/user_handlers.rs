@@ -62,7 +62,6 @@ pub async fn delete_user(
     Path(id): Path<Uuid>,
 ) -> Result<StatusCode, ApiError> {
     let deleted = repo.delete(id).await?;
-
     if deleted {
         Ok(StatusCode::NO_CONTENT)
     } else {

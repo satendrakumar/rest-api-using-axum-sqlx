@@ -1,8 +1,8 @@
 #[cfg(test)]
 mod tests {
-    use crate::db::create_pool;
-    use crate::models::{CreateUserRequest, UpdateUserRequest};
-    use crate::repositories::UserRepository;
+    use rest_api_using_axum_sqlx::db::create_pool;
+    use rest_api_using_axum_sqlx::models::{CreateUserRequest, UpdateUserRequest};
+    use rest_api_using_axum_sqlx::repositories::UserRepository;
     use sqlx::PgPool;
 
     async fn setup_test_pool() -> PgPool {
@@ -28,7 +28,7 @@ mod tests {
 
         let req = CreateUserRequest {
             name: "Test User".to_string(),
-            email: "test@example.com".to_string(),
+            email: "tests@example.com".to_string(),
         };
 
         let result = repo.create(&req).await;
@@ -36,7 +36,7 @@ mod tests {
 
         let user = result.unwrap();
         assert_eq!(user.name, "Test User");
-        assert_eq!(user.email, "test@example.com");
+        assert_eq!(user.email, "tests@example.com");
     }
 
     #[tokio::test]

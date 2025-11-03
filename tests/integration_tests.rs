@@ -177,3 +177,5 @@ mod tests {
         assert_eq!(response.status(), StatusCode::NO_CONTENT);
     }
 }
+
+mod test_user_repository;
